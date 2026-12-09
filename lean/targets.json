@@ -24,6 +24,30 @@
           "value": "在 Erdős、Faudree、Schelp 和 Simonovits 的问题 1.6 所提阈值被反例否定后，这一猜想考察修订后的高度数顶点数下界能否保证连通图中存在长路。"
         }
       },
+      "review": {
+        "boundary_cases": "The signed floor gives q = −1 for k = 1 or 2 and q = 0 for 3 ≤ k ≤ 6. The first denominator d is positive. For d = 1 the second denominator is −1, and for d ≥ 2 it is at least 1.",
+        "correspondence": {
+          "conclusion": "The target asserts the existence of a simple path on exactly k + 1 vertices, with all vertices distinct and consecutive vertices adjacent, as required by Conjecture 1.7.",
+          "correspondence": "The natural-number count is cast into the rationals and compared with the exact rational threshold. The quotient for q is signed floor division by positive four, and the Lean implication goes from the lower bound to path existence.",
+          "definitions": "Section 2, Definitions 2.1 and 2.2 on printed p. 4, describe the high-degree count and path order. Mathlib neighbor sets and the injective indexed path implement those definitions on finite simple graphs.",
+          "hypotheses": "The universally quantified graph is finite, simple, undirected and connected, with n its vertex cardinality. The implications require 0 < k ≤ d < n and the paper’s weak lower bound on the number of vertices of degree at least d.",
+          "reviewer": "site-review-mm2WoG7-QWc8I0TmwLTUo-UPtpCCseqHTMID41EJlbc",
+          "scope": "The target fixes the authors’ positive assertion across the full stated graph and parameter domain. The pinned TrureTuring result establishes its negation using one admissible finite counterexample.",
+          "source_statement": "ArXiv:2611.22824v1, §1.2, printed p. 3 gives Conjecture 1.7. The frozen README reproduces its conditional assertion and introduces q as an abbreviation for its displayed floor."
+        },
+        "dependencies": "The frozen proposition uses Mathlib finite simple graph, connectedness and adjacency definitions, standard finite cardinality and injectivity, and integer and rational arithmetic. The TrureTuring citation is used by Solution.lean.",
+        "domains": "Fintype.card V derives n from the finite vertex type, and every finite simple graph can be represented on a finite type of its order. SimpleGraph encodes symmetric, loopless adjacency, with connectedness stated explicitly.",
+        "evidence": {
+          "audit_sha256": "294ff49d41b466f333e2f490c6595ae9ad987e3990373fda1882038fe1c7594a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2594552fe3946fd6c8861a3085122648468e2de5d74fbe54cca55c30e34a9ad6"
+        },
+        "nonvacuity": "The recorded counterexample meets every antecedent at n = 24 and d = k = 8. Its six high-degree vertices exceed the exact threshold 298/57, and the missing nine-vertex path yields a disproof.",
+        "preparer": "site-publication-6c785bc4cdd785c874b63b0a0535a3fe1725fa3c",
+        "reviewer": "site-review-mm2WoG7-QWc8I0TmwLTUo-UPtpCCseqHTMID41EJlbc",
+        "source_sha256": "8ebfdfb20df3bda00342ffb3510b9d7687e093098855e917cd90291d80112a5b",
+        "target_digest": "75ae689f3ad6179469be4fa0e00c2c33cf4a23b50139663e6004b83e3133d925"
+      },
       "source": {
         "authors": [
           "Zhiyong Gan",
@@ -36,7 +60,7 @@
         "revision": "6c785bc4cdd785c874b63b0a0535a3fe1725fa3c",
         "sha256": "8ebfdfb20df3bda00342ffb3510b9d7687e093098855e917cd90291d80112a5b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "75ae689f3ad6179469be4fa0e00c2c33cf4a23b50139663e6004b83e3133d925"
     }
   }
