@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "There is no cutoff at k = 2 or k = 7 in this clause. Both k = 1 and k = d are admissible, and d = n is excluded by the strict bound in the paper.",
+      "clause": "graph-and-parameters",
+      "conclusion": "For every graph and parameter choice within this domain, the later threshold premise implies the existence of the required path in the same graph.",
+      "definitions": "A Fintype supplies the finite vertex set. SimpleGraph gives symmetric, irreflexive adjacency, which describes a simple undirected graph, and Fintype.card V supplies its order.",
+      "dependencies": "Fintype, Fintype.card, SimpleGraph and SimpleGraph.Connected provide the domain constraints directly. The theorem quantified over these objects requires no separate finite-vertex enumeration.",
+      "hypotheses": "The Lean antecedents 0 < k, k ≤ d and d < n imply positivity of k, d and n. G.Connected supplies exactly the connectedness required in the source.",
+      "nonvacuity": "The cited witness gives a finite connected simple graph of order 24 with d = k = 8, so positivity, k ≤ d and the strict size bound can hold simultaneously.",
+      "quantifiers": "The universal quantifiers range over finite vertex types V, graphs G on V and natural numbers d and k. The local n is fixed by the order of G and does not vary independently of the graph.",
+      "scope_and_credit": "These are the graph and parameter quantifiers of Gan, Tan, and Huang’s §1.2 Conjecture 1.7, with the finite simple undirected convention introduced in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices of degree exactly d count, and those of degree d − 1 do not. The finite graph convention gives a finite neighbor set and a finite count even when no vertex qualifies.",
+      "clause": "high-degree-count",
+      "conclusion": "The count supplies the right-hand side of the Lean inequality, so the threshold applies to the number of qualifying vertices and the consequent asks for a path in the same G.",
+      "definitions": "Each incident edge of a simple undirected graph corresponds to a unique neighbor. Thus the cardinality of G.neighborSet v equals deg_G(v), and the cardinality of the selected set equals theta_+^G.",
+      "dependencies": "Finite vertex sets ensure that Set.ncard represents ordinary cardinality both for neighbor sets and for the subset of vertices selected by d.",
+      "hypotheses": "A vertex contributes to the count exactly when its degree is at least d, with equality included. The entire count is embedded in the rationals for the threshold comparison.",
+      "nonvacuity": "The fixed witness records six vertices of degree 8 and eighteen of degree 1 at d = 8. Its count is six and includes the equality case for degree.",
+      "quantifiers": "The set comprehension ranges over every vertex v of the graph from the outer universal quantifier. The same parameter d is used for each vertex.",
+      "scope_and_credit": "The neighbor description and high-degree count are precisely those of Definition 2.1 on printed p. 4, and Conjecture 1.7 uses that count on printed p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypothesis d = 1 forces k = 1, so q = −1 and q + d(d − 1) = −1. For d ≥ 2, q ≥ −1 gives q + d(d − 1) ≥ 1. Also d > 0 throughout.",
+      "clause": "floor-and-threshold",
+      "conclusion": "The last arrow makes the exact weak lower bound a sufficient premise for the paper’s path assertion. In particular, a count equal to the threshold satisfies the premise.",
+      "definitions": "Integer division by positive four computes floor((k − 3)/4). In the threshold, n, d and q are interpreted in the rationals, giving the two fractions, multiplier and additive 2 in the source.",
+      "dependencies": "The signed integer floor is evaluated before the coercion of q into the rationals. The occurrences of d and n in the displayed fractions are coerced to rationals before arithmetic.",
+      "hypotheses": "The first term is q(n − 1)/d and the second is (1 − q/d)(n − 1)q/(q + d(d − 1)). The sum with 2 is required to be less than or equal to the high-degree count.",
+      "nonvacuity": "At the fixed declaration’s n = 24 and d = k = 8 the threshold is 298/57, and the verified count in the declaration is six. The rational comparison in the antecedent is satisfiable.",
+      "quantifiers": "The local q is determined by each universally quantified k. The threshold hypothesis is tested for each admissible graph and pair d, k using n equal to that graph’s order.",
+      "scope_and_credit": "The two-term threshold belongs to Gan, Tan, and Huang’s Conjecture 1.7. The foregoing Question 1.6, attributed to Erdős, Faudree, Schelp and Simonovits, uses an additional floor on (n − 1)/d and a different bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 the sequence has two distinct adjacent vertices and one edge. For every other admissible k the same adjacency condition covers all k steps.",
+      "clause": "simple-path",
+      "conclusion": "The resulting sequence has exactly k + 1 vertices and k edges. This matches P_{k+1} under Definition 2.2 and the simple path convention stated in §2.",
+      "definitions": "Injectivity gives distinct vertices. The index maps i.castSucc and i.succ are positions i and i + 1 in Fin (k + 1), so the map lists a simple path in G.",
+      "dependencies": "Fin indexes the sequence and its k steps, Function.Injective enforces distinctness, and SimpleGraph.Adj is the edge relation for the graph quantified in the target.",
+      "hypotheses": "The path is sought after the size, connectedness and high-degree hypotheses are assumed. It uses graph adjacency and places no extra constraint on edges joining nonconsecutive path vertices.",
+      "nonvacuity": "For instance, a complete graph of order 24 admits such a path at k = 8. The fixed TrureTuring witness meets the threshold at these parameters and rules out the same nine-vertex path.",
+      "quantifiers": "After the hypotheses, an existential quantifier selects a vertex map on Fin (k + 1). A universal quantifier over Fin k enforces adjacency at every consecutive pair of indices.",
+      "scope_and_credit": "The path conclusion comes from Gan, Tan, and Huang’s Conjecture 1.7 and Definition 2.2. The TrureTuring result denies the universal implication using an admissible graph without the required path.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2594552fe3946fd6c8861a3085122648468e2de5d74fbe54cca55c30e34a9ad6",
+  "repository": "lean4human/L4H-20261209-133348-170A-GanTanHuangConjecture17",
+  "reviewer_operation": "site-review-mm2WoG7-QWc8I0TmwLTUo-UPtpCCseqHTMID41EJlbc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full Conjecture 1.7 on printed p. 3, interpreted using Definitions 2.1 and 2.2 on p. 4, is the frozen source obligation. The four anchored rows account for the finite connected graph and every parameter bound, the count of vertices with degree at least d, the signed floor and each term of the weak threshold inequality, and the existential simple path of order k + 1. The original authors’ conjecture is the positive implication in Target.lean. The fixed TrureTuring result is a later disproof of exactly that proposition.",
+  "source_digest": "8ebfdfb20df3bda00342ffb3510b9d7687e093098855e917cd90291d80112a5b",
+  "target_id": "proposition"
+}

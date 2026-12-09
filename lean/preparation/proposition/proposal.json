@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(n,d,k\\) be positive integers with \\(k\\le d<n\\), and let \\(G\\) be a connected simple undirected graph on \\(n\\) vertices.",
+      "id": "graph-and-parameters",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (d k : ℕ),\n    let n := Fintype.card V\n    let q : ℤ := ((k : ℤ) - 3) / 4\n    0 < k → k ≤ d → d < n → G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let \\(\\theta_+^G\\) be the number of vertices of \\(G\\) of degree at least \\(d\\).",
+      "id": "high-degree-count",
+      "lean_fragment": "(Set.ncard {v | d ≤ (G.neighborSet v).ncard} : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write \\(q=\\lfloor(k-3)/4\\rfloor\\) and let \\(\\theta_+^G\\) be the number of vertices of \\(G\\) of degree at least \\(d\\). Suppose that\n\n\\[\n\\theta_+^G\\ge \\frac{q(n-1)}{d}\n  +\\left(1-\\frac{q}{d}\\right)\\frac{(n-1)q}{q+d(d-1)}+2.\n\\]",
+      "id": "floor-and-threshold",
+      "lean_fragment": "    let q : ℤ := ((k : ℤ) - 3) / 4\n    0 < k → k ≤ d → d < n → G.Connected →\n    (q : ℚ) * ((n : ℚ) - 1) / d\n        + (1 - (q : ℚ) / d) * (((n : ℚ) - 1) * q / ((q : ℚ) + d * ((d : ℚ) - 1)))\n        + 2 ≤ (Set.ncard {v | d ≤ (G.neighborSet v).ncard} : ℚ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then \\(G\\) contains a simple path \\(P_{k+1}\\) on \\(k+1\\) vertices.",
+      "id": "simple-path",
+      "lean_fragment": "    ∃ path : Fin (k + 1) → V, Function.Injective path ∧\n      ∀ i : Fin k, G.Adj (path i.castSucc) (path i.succ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6c785bc4cdd785c874b63b0a0535a3fe1725fa3c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states Conjecture 1.7 as a universal implication, using the original signed floor, exact threshold and path order. The fixed TrureTuring theorem gives a finite disproof of that implication.",
+      "credit": "Zhiyong Gan, Zhiliang Tan, and Yi Huang propose Conjecture 1.7 in arXiv:2611.22824v1 (2026). Li, Ma, and Ning established the counterexamples to the preceding Question 1.6. TrureTuring contributors supplied the later Lean disproof of Conjecture 1.7.",
+      "motivation": "After Li, Ma, and Ning refuted the earlier connected-graph threshold in Question 1.6, Gan, Tan, and Huang asked whether the revised high-degree vertex count forces a simple long path.",
+      "statement": "Let \\(n,d,k\\) be positive integers with \\(k\\le d<n\\), and let \\(G\\) be a connected simple undirected graph on \\(n\\) vertices. Write \\(q=\\lfloor(k-3)/4\\rfloor\\) and let \\(\\theta_+^G\\) be the number of vertices of \\(G\\) of degree at least \\(d\\). Suppose that\n\n\\[\n\\theta_+^G\\ge \\frac{q(n-1)}{d}\n  +\\left(1-\\frac{q}{d}\\right)\\frac{(n-1)q}{q+d(d-1)}+2.\n\\]\n\nThen \\(G\\) contains a simple path \\(P_{k+1}\\) on \\(k+1\\) vertices.",
+      "title": "Gan–Tan–Huang Conjecture 1.7 on Long Paths in Connected Graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标把猜想 1.7 写为全称蕴含，保留有符号的下取整、精确阈值和路径顶点数。固定版本的 TrureTuring 声明给出该蕴含的有限否证。",
+      "credit": "Zhiyong Gan、Zhiliang Tan 和 Yi Huang 在 2026 年的 arXiv:2611.22824v1 中提出猜想 1.7。Li、Ma 和 Ning 的反例对应较早的问题 1.6。猜想 1.7 的 Lean 否证归于 TrureTuring 贡献者。",
+      "motivation": "在 Li、Ma 和 Ning 否定了问题 1.6 的连通图阈值后，Gan、Tan 和 Huang 提出修订的高度数顶点数阈值，猜想它足以强制存在指定长度的简单路径。",
+      "statement": "设 \\(n,d,k\\) 为正整数，满足 \\(k\\le d<n\\)，且 \\(G\\) 是有 \\(n\\) 个顶点的连通简单无向图。令 \\(q=\\lfloor(k-3)/4\\rfloor\\)，记 \\(\\theta_+^G\\) 为 \\(G\\) 中度数至少为 \\(d\\) 的顶点数。若\n\n\\[\n\\theta_+^G\\ge \\frac{q(n-1)}{d}\n  +\\left(1-\\frac{q}{d}\\right)\\frac{(n-1)q}{q+d(d-1)}+2.\n\\]\n\n则 \\(G\\) 含有一条恰有 \\(k+1\\) 个顶点的简单路径 \\(P_{k+1}\\)。",
+      "title": "连通图中的长路（Gan–Tan–Huang 猜想 1.7）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-133348-170A-GanTanHuangConjecture17",
+  "review_scope": {
+    "boundary_cases": "The signed floor gives q = −1 for k = 1 or 2 and q = 0 for 3 ≤ k ≤ 6. The first denominator d is positive. For d = 1 the second denominator is −1, and for d ≥ 2 it is at least 1.",
+    "correspondence": {
+      "conclusion": "The target asserts the existence of a simple path on exactly k + 1 vertices, with all vertices distinct and consecutive vertices adjacent, as required by Conjecture 1.7.",
+      "correspondence": "The natural-number count is cast into the rationals and compared with the exact rational threshold. The quotient for q is signed floor division by positive four, and the Lean implication goes from the lower bound to path existence.",
+      "definitions": "Section 2, Definitions 2.1 and 2.2 on printed p. 4, describe the high-degree count and path order. Mathlib neighbor sets and the injective indexed path implement those definitions on finite simple graphs.",
+      "hypotheses": "The universally quantified graph is finite, simple, undirected and connected, with n its vertex cardinality. The implications require 0 < k ≤ d < n and the paper’s weak lower bound on the number of vertices of degree at least d.",
+      "reviewer": "site-review-mm2WoG7-QWc8I0TmwLTUo-UPtpCCseqHTMID41EJlbc",
+      "scope": "The target fixes the authors’ positive assertion across the full stated graph and parameter domain. The pinned TrureTuring result establishes its negation using one admissible finite counterexample.",
+      "source_statement": "ArXiv:2611.22824v1, §1.2, printed p. 3 gives Conjecture 1.7. The frozen README reproduces its conditional assertion and introduces q as an abbreviation for its displayed floor."
+    },
+    "dependencies": "The frozen proposition uses Mathlib finite simple graph, connectedness and adjacency definitions, standard finite cardinality and injectivity, and integer and rational arithmetic. The TrureTuring citation is used by Solution.lean.",
+    "domains": "Fintype.card V derives n from the finite vertex type, and every finite simple graph can be represented on a finite type of its order. SimpleGraph encodes symmetric, loopless adjacency, with connectedness stated explicitly.",
+    "nonvacuity": "The recorded counterexample meets every antecedent at n = 24 and d = k = 8. Its six high-degree vertices exceed the exact threshold 298/57, and the missing nine-vertex path yields a disproof.",
+    "preparer": "site-publication-6c785bc4cdd785c874b63b0a0535a3fe1725fa3c",
+    "reviewer": "site-review-mm2WoG7-QWc8I0TmwLTUo-UPtpCCseqHTMID41EJlbc",
+    "source_sha256": "8ebfdfb20df3bda00342ffb3510b9d7687e093098855e917cd90291d80112a5b",
+    "target_digest": "75ae689f3ad6179469be4fa0e00c2c33cf4a23b50139663e6004b83e3133d925"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhiyong Gan",
+      "Zhiliang Tan",
+      "Yi Huang"
+    ],
+    "locator": "arXiv:2611.22824v1, §1.2, Conjecture 1.7 (printed p. 3), with notation from §2, Definitions 2.1–2.2 (printed p. 4).",
+    "path": "README.md",
+    "prior_credit": "Gan, Tan, and Huang pose the conjecture following the counterexamples to Question 1.6 by Li, Ma, and Ning. The TrureTuring contributors refute Conjecture 1.7 in Lean in GanTanHuangConjecture17Refutation.result. Their connected graph on 24 vertices satisfies the threshold for d = k = 8 and has no simple path on nine vertices.",
+    "revision": "6c785bc4cdd785c874b63b0a0535a3fe1725fa3c",
+    "sha256": "8ebfdfb20df3bda00342ffb3510b9d7687e093098855e917cd90291d80112a5b"
+  },
+  "source_digest": "8ebfdfb20df3bda00342ffb3510b9d7687e093098855e917cd90291d80112a5b",
+  "sources": {
+    "README.md": {
+      "sha256": "8ebfdfb20df3bda00342ffb3510b9d7687e093098855e917cd90291d80112a5b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Tactic.NormNum\n\n/-- Gan–Tan–Huang Conjecture 1.7 on long paths in connected graphs. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (d k : ℕ),\n    let n := Fintype.card V\n    let q : ℤ := ((k : ℤ) - 3) / 4\n    0 < k → k ≤ d → d < n → G.Connected →\n    (q : ℚ) * ((n : ℚ) - 1) / d\n        + (1 - (q : ℚ) / d) * (((n : ℚ) - 1) * q / ((q : ℚ) + d * ((d : ℚ) - 1)))\n        + 2 ≤ (Set.ncard {v | d ≤ (G.neighborSet v).ncard} : ℚ) →\n    ∃ path : Fin (k + 1) → V, Function.Injective path ∧\n      ∀ i : Fin k, G.Adj (path i.castSucc) (path i.succ)\n",
+    "state": "preparing",
+    "target_digest": "75ae689f3ad6179469be4fa0e00c2c33cf4a23b50139663e6004b83e3133d925"
+  },
+  "target_id": "proposition"
+}
