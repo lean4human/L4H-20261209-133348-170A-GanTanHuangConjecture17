@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-133348-170A-GanTanHuangConjecture17",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(n,d,k\\) be positive integers with \\(k\\le d<n\\), and let \\(G\\) be a connected simple undirected graph on \\(n\\) vertices. Write \\(q=\\lfloor(k-3)/4\\rfloor\\) and let \\(\\theta_+^G\\) be the number of vertices of \\(G\\) of degree at least \\(d\\). Suppose that\n\n\\[\n\\theta_+^G\\ge \\frac{q(n-1)}{d}\n  +\\left(1-\\frac{q}{d}\\right)\\frac{(n-1)q}{q+d(d-1)}+2.\n\\]\n\nThen \\(G\\) contains a simple path \\(P_{k+1}\\) on \\(k+1\\) vertices.",
+          "title": "Gan–Tan–Huang Conjecture 1.7 on Long Paths in Connected Graphs",
+          "value": "The conjecture tests a revised high-degree vertex threshold for forcing long paths in connected graphs after the counterexamples to the Erdős–Faudree–Schelp–Simonovits threshold in Question 1.6."
+        },
+        "zh": {
+          "statement": "设 \\(n,d,k\\) 为正整数，满足 \\(k\\le d<n\\)，且 \\(G\\) 是有 \\(n\\) 个顶点的连通简单无向图。令 \\(q=\\lfloor(k-3)/4\\rfloor\\)，记 \\(\\theta_+^G\\) 为 \\(G\\) 中度数至少为 \\(d\\) 的顶点数。若\n\n\\[\n\\theta_+^G\\ge \\frac{q(n-1)}{d}\n  +\\left(1-\\frac{q}{d}\\right)\\frac{(n-1)q}{q+d(d-1)}+2.\n\\]\n\n则 \\(G\\) 含有一条恰有 \\(k+1\\) 个顶点的简单路径 \\(P_{k+1}\\)。",
+          "title": "连通图中的长路（Gan–Tan–Huang 猜想 1.7）",
+          "value": "在 Erdős、Faudree、Schelp 和 Simonovits 的问题 1.6 所提阈值被反例否定后，这一猜想考察修订后的高度数顶点数下界能否保证连通图中存在长路。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhiyong Gan",
+          "Zhiliang Tan",
+          "Yi Huang"
+        ],
+        "locator": "arXiv:2611.22824v1, §1.2, Conjecture 1.7 (printed p. 3), with notation from §2, Definitions 2.1–2.2 (printed p. 4).",
+        "path": "README.md",
+        "prior_credit": "Gan, Tan, and Huang pose the conjecture following the counterexamples to Question 1.6 by Li, Ma, and Ning. The TrureTuring contributors refute Conjecture 1.7 in Lean in GanTanHuangConjecture17Refutation.result. Their connected graph on 24 vertices satisfies the threshold for d = k = 8 and has no simple path on nine vertices.",
+        "revision": "6c785bc4cdd785c874b63b0a0535a3fe1725fa3c",
+        "sha256": "8ebfdfb20df3bda00342ffb3510b9d7687e093098855e917cd90291d80112a5b"
+      },
+      "state": "preparing",
+      "target_digest": "75ae689f3ad6179469be4fa0e00c2c33cf4a23b50139663e6004b83e3133d925"
+    }
+  }
 }
